@@ -1,0 +1,8 @@
+// to check the database name, run the below route 👇🏻
+app.get("/", async (req, res) => {
+  const result = await pool.query("SELECT current_database()");
+  const db_name = result.rows[0].current_database;
+  console.log("db_name is: ", db_name);
+
+  res.send({ message: "working fine so far, i guess!" });
+});
